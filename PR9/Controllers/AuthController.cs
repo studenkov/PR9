@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
 using PR9.Dtos;
@@ -6,6 +7,7 @@ using PR9.Services;
 namespace PR9.Controllers;
 
 [ApiController]
+[ApiVersionNeutral]
 [Route("api/auth")]
 public class AuthController : ControllerBase
 {

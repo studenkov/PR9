@@ -1,3 +1,4 @@
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using PR9.Dtos;
@@ -6,6 +7,7 @@ using PR9.Services;
 namespace PR9.Controllers;
 
 [ApiController]
+[ApiVersionNeutral]
 [Route("api/[controller]")]
 [Authorize(Policy = "AdminOnly")]
 public class UserController : ControllerBase

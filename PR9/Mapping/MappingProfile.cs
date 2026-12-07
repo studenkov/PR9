@@ -10,6 +10,18 @@ public class MappingProfile : Profile
     public MappingProfile()
     {
         CreateMap<Product, ProductDto>();
+        CreateMap<ProductDto, ProductV2Dto>()
+            .ForMember(d => d.Product, o => o.MapFrom(s => s))
+            .ForMember(d => d.Pricing, o => o.MapFrom(s => s))
+            .ForMember(d => d.Availability, o => o.MapFrom(s => s));
+        CreateMap<ProductDto, ProductV2ProductDto>();
+        CreateMap<ProductDto, ProductV2PricingDto>()
+            .ForMember(d => d.Value, o => o.MapFrom(s => s.Price))
+            .ForMember(d => d.Currency, o => o.MapFrom(_ => "RUB"));
+        CreateMap<ProductDto, ProductV2AvailabilityDto>()
+            .ForMember(d => d.InStock, o => o.MapFrom(s => s.StockQuantity > 0))
+            .ForMember(d => d.Quantity, o => o.MapFrom(s => s.StockQuantity));
+        CreateMap<CategoryDto, ProductV2CategoryDto>();
         CreateMap<CreateProductDto, Product>().ForMember(d => d.Category, o => o.Ignore());
         CreateMap<UpdateProductDto, Product>().ForMember(d => d.Category, o => o.Ignore());
         CreateMap<Category, CategoryDto>();

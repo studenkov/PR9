@@ -23,6 +23,11 @@ public class ProductService : IProductService
         var product = await _repository.GetByIdAsync(id, ct);
         return product is null ? null : _mapper.Map<ProductDto>(product);
     }
+    public async Task<ProductV2Dto?> GetByIdV2Async(int id, CancellationToken ct)
+    {
+        var product = await GetByIdAsync(id, ct);
+        return product is null ? null : _mapper.Map<ProductV2Dto>(product);
+    }
     public async Task<ProductDto> CreateAsync(CreateProductDto dto, CancellationToken ct)
     {
         if (await _repository.FindCategoryAsync(dto.CategoryId, ct) is null) throw MissingRelated(dto.CategoryId);
